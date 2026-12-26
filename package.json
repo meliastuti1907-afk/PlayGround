@@ -1,7 +1,0 @@
-{
-  "name": "backrooms-escape",
-  "version": "1.0.0",
-  "scripts": { "dev": "vite --host 0.0.0.0", "build": "vite build" },
-  "dependencies": { "vite": "latest", "three": "latest" },
-  "devDependencies": {}
-}

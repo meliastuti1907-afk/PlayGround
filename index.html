@@ -1,32 +1,76 @@
 <!doctype html>
 <html lang="id">
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/><title>Backrooms — Escape</title><link rel="stylesheet" href="/src/style.css"/></head>
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>NOCLIP//BACKROOMS</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090a08;font-family:monospace;color:#efe;font-smooth:never}canvas{display:block}.grain{position:fixed;inset:-50%;pointer-events:none;opacity:.08;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");animation:grain .18s steps(2) infinite}@keyframes grain{0%{transform:translate(2%,1%)}25%{transform:translate(-3%,4%)}50%{transform:translate(4%,-2%)}75%{transform:translate(-2%,-3%)}100%{transform:translate(1%,3%)}}
+#hud{position:fixed;inset:0;z-index:7;pointer-events:none}#top{position:absolute;top:20px;left:22px;text-shadow:0 0 12px #000}#level{font-size:11px;letter-spacing:5px;color:#e6dc78}#objective{margin-top:7px;font-size:13px;color:#dce3d0}#count{float:right;margin-left:12px;color:#fff38a;font-weight:bold}.bar{position:absolute;bottom:25px;left:22px;width:210px;height:7px;border:1px solid rgba(220,240,190,.4);padding:2px}.bar i{display:block;height:100%;width:100%;background:#aebc72;box-shadow:0 0 8px #beca85}.bar i.danger{background:#a64a3a}.cross{position:absolute;left:50%;top:50%;width:5px;height:5px;border:1px solid rgba(255,255,220,.6);transform:translate(-50%,-50%)}
+#start,#end,#pause{position:fixed;z-index:20;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,9,7,.78);backdrop-filter:blur(3px)}.panel{text-align:center;border-left:3px solid #aebc72;padding:20px 44px;background:rgba(10,12,9,.72);max-width:520px}.panel h1{margin:0;font-size:42px;letter-spacing:-3px;color:#e1dfb5;text-shadow:3px 3px #1c2116}.panel p{line-height:1.6;color:#aeb29d;font-size:13px}.panel button{pointer-events:auto;border:1px solid #bdc497;background:#252a20;color:#f3efc2;padding:13px 28px;font:700 13px monospace;letter-spacing:2px;cursor:pointer}.panel button:hover{background:#bdc497;color:#171912}#end,#pause{display:none}
+#prompt{position:absolute;left:50%;top:62%;transform:translateX(-50%);font-size:12px;color:#fff;background:rgba(20,22,16,.75);padding:7px 12px;display:none;border:1px solid #8b9167}
+#touchMove,#touchLook{display:none;position:absolute;bottom:28px;width:130px;height:130px;border-radius:50%;border:1px solid rgba(230,230,200,.18);pointer-events:auto}#touchMove{left:20px}#touchLook{right:20px}#stick{position:absolute;width:48px;height:48px;border-radius:50%;left:41px;top:41px;background:rgba(210,210,170,.12);border:1px solid rgba(230,230,200,.25)}
+@media(pointer:coarse){#touchMove,#touchLook{display:block}.bar{bottom:174px}.cross{display:none}#top{top:14px}}
+@media(max-width:600px){.panel{margin:18px;padding:18px}.panel h1{font-size:34px}.panel p{font-size:12px}}
+</style></head>
 <body>
-<div id="game"></div>
-<div id="grain"></div>
-<div id="hud">
-  <div id="status"><span id="level">LEVEL 0</span><span id="objective">TEMUKAN 3 KUNCI</span></div>
-  <div id="stamina"><span class="label">STAMINA</span><div><i id="staminaFill"></i></div></div>
-  <div id="keys"><span id="k1">◆</span><span id="k2">◆</span><span id="k3">◆</span></div>
-</div>
-<div id="crosshair"></div>
-<div id="message"></div>
-<div id="intro" class="panel">
-  <div class="warning">WARNING // DATABASE: 1996</div>
-  <h1>THE BACKROOMS</h1>
-  <p>Sebuah ruang menunggu yang tidak pernah berakhir.<br>Jangan biarkan mereka mendengarmu.</p>
-  <button id="start">MASUK KE LEVEL 0</button>
-  <small>WASD bergerak · SHIFT lari · MOUSE lihat</small>
-</div>
-<div id="dead" class="panel hidden">
-  <h1>ANDA TIDAK SENDIRIAN</h1><p>Entitas menemukan Anda.</p><button id="retry">COBA LAGI</button>
-</div>
-<div id="won" class="panel hidden">
-  <h1>LOKER TERBUKA</h1><p>Anda berhasil keluar dari Level 0.</p><button id="again">MAIN LAGI</button>
-</div>
-<div id="touch">
-  <div id="joystick"><div id="stick"></div></div><button id="runBtn">RUN</button>
-</div>
-<script type="module" src="/src/main.js"></script>
+<div id="hud"><div id="top"><div id="level">LEVEL 0 // THE LIMINAL OFFICE</div><div id="objective"><span id="collectText">RECOVER LOST FILES</span><span id="count">0 / 6</span></div></div><div class="cross"></div><div id="prompt">[ E ] AMBIL FILE</div><div class="bar"><i id="stamina"></i></div></div>
+<div class="grain"></div>
+<div id="start"><div class="panel"><h1>NOCLIP</h1><p>THE OFFICE SHOULD NOT EXIST.<br>JANGAN TERBANGUN SENDIRIAN.</p><p style="font-size:11px">WASD — BERGERAK &nbsp; MOUSE — LIHAT &nbsp; SHIFT — LARI<br>ESC — JEDA &nbsp; E — AMBIL FILE</p><button id="play">MASUK</button></div></div>
+<div id="pause"><div class="panel"><h1>PAUSED</h1><p>REALITY IS WAITING.</p><button id="resume">LANJUTKAN</button></div></div>
+<div id="end"><div class="panel"><h1 id="endTitle">TERSERAP</h1><p id="endText">ENTITY MENEMUKANMU.</p><button id="again">COBA LAGI</button></div></div>
+<div id="touchMove"><div id="stick"></div></div><div id="touchLook"></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x73745a);scene.fog=new THREE.Fog(0x73745a,5,28);
+const camera=new THREE.PerspectiveCamera(74,innerWidth/innerHeight,.05,100);camera.rotation.order='YXZ';
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(renderer.domElement);
+const hemi=new THREE.HemisphereLight(0xe6e6a8,0x171711,1.25);scene.add(hemi);camera.position.set(2,1.65,2);
+const walls=[],map=[];const size=31,cell=2;
+function noise(seed){let x=Math.sin(seed*999)*43758.5453;return x-Math.floor(x)}
+for(let z=0;z<size;z++){map[z]=[];for(let x=0;x<size;x++){let edge=x===0||z===0||x===size-1||z===size-1;let room=((x*17+z*11)%31)<5&&x>4&&z>4;let rnd=noise(x*51+z*83);map[z][x]=edge||(!room&&rnd>.82&&!(x===2&&z===2))?1:0}}
+map[2][2]=0;
+const wallMat=new THREE.MeshStandardMaterial({color:0xb9ad68,roughness:.78});const trimMat=new THREE.MeshStandardMaterial({color:0x8f873f,roughness:.85});
+for(let z=0;z<size;z++)for(let x=0;x<size;x++)if(map[z][x]){let b=new THREE.Mesh(new THREE.BoxGeometry(cell,3,cell),wallMat);b.position.set((x-size/2)*cell,1.5,(z-size/2)*cell);b.receiveShadow=true;b.castShadow=true;scene.add(b);walls.push(b);let trim=new THREE.Mesh(new THREE.BoxGeometry(cell+.03,.12,cell+.03),trimMat);trim.position.set(b.position.x,.06,b.position.z);scene.add(trim)}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(size*cell,size*cell),new THREE.MeshStandardMaterial({color:0x9f9260,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(size*cell,size*cell),new THREE.MeshStandardMaterial({color:0xaaa989,roughness:.9,side:THREE.DoubleSide}));ceiling.position.y=3;ceiling.rotation.x=Math.PI/2;scene.add(ceiling);
+// ceiling lights
+for(let z=-12;z<=12;z+=6)for(let x=-12;x<=12;x+=8){let l=new THREE.PointLight(0xfff1b0,1.5,9,2);l.position.set(x,2.75,z);scene.add(l);let panel=new THREE.Mesh(new THREE.BoxGeometry(3,.04,.9),new THREE.MeshBasicMaterial({color:0xfffbd2}));panel.position.set(x,2.94,z);scene.add(panel)}
+// carpet pattern
+for(let i=0;i<800;i++){let m=new THREE.Mesh(new THREE.PlaneGeometry(.035,1.7),new THREE.MeshBasicMaterial({color:i%3?0x8d8052:0x69633d,transparent:true,opacity:.45}));m.rotation.x=-Math.PI/2;m.rotation.z=(i%7)*.31;m.position.set(noise(i)*size*2-size,noise(i*3)*.001,noise(i*7)*size*2-size);scene.add(m)}
+function isWall(px,pz){let gx=Math.round(px/cell+size/2),gz=Math.round(pz/cell+size/2);if(gx<0||gz<0||gx>=size||gz>=size)return true;return map[gz][gx]===1}
+const files=[];for(let i=0;i<6;i++){let z=3+(i*5)%25,x=3+(i*9)%25;if(map[z][x]){x+=1;if(map[z][x]){x-=2}}let group=new THREE.Group();let paper=new THREE.Mesh(new THREE.BoxGeometry(.38,.025,.27),new THREE.MeshStandardMaterial({color:0xdedba9,emissive:0x5a5427,emissiveIntensity:.15}));paper.position.y=.05;group.add(paper);let glow=new THREE.PointLight(0xffe778,1,3);group.add(glow);group.position.set((x-size/2)*cell,.15,(z-size/2)*cell);scene.add(group);files.push({group,taken:false})}
+// creature
+const entity=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.38,1.15,5,8),new THREE.MeshStandardMaterial({color:0x090908,roughness:.6}));body.position.y=.95;entity.add(body);const eyeMat=new THREE.MeshBasicMaterial({color:0xe9df76});for(let s of [-1,1]){let eye=new THREE.Mesh(new THREE.SphereGeometry(.055,8,8),eyeMat);eye.position.set(s*.13,1.55,.34);entity.add(eye)}entity.position.set(-15,0,-15);scene.add(entity);
+let keys={},yaw=0,pitch=0,started=false,paused=false,gameOver=false,stamina=100,collected=0,entityActive=false;
+function start(){started=true;document.getElementById('start').style.display='none';paused=false;document.getElementById('pause').style.display='none';renderer.domElement.requestPointerLock?.()}
+document.getElementById('play').onclick=start;document.getElementById('resume').onclick=start;
+document.getElementById('again').onclick=()=>location.reload();
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement&&!paused){yaw-=e.movementX*.0022;pitch-=e.movementY*.0022;pitch=Math.max(-1.35,Math.min(1.35,pitch))}});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape'&&started&&!gameOver){paused=!paused;document.getElementById('pause').style.display=paused?'flex':'none';if(!paused)renderer.domElement.requestPointerLock?.()}});document.addEventListener('keyup',e=>keys[e.code]=false);
+document.addEventListener('pointerlockchange',()=>{if(started&&!gameOver&&!document.pointerLockElement&&document.getElementById('start').style.display==='none'){paused=true;document.getElementById('pause').style.display='flex'}});
+// touch controls
+let moveTouch=null,lookTouch=null,mx=0,my=0,lx=0,ly=0;const tm=document.getElementById('touchMove'),tl=document.getElementById('touchLook'),stick=document.getElementById('stick');
+function touchStart(e,zone){e.preventEvent;for(let t of e.changedTouches){if(zone===tm&&moveTouch===null){moveTouch=t.identifier;mx=t.clientX;my=t.clientY}else if(zone===tl&&lookTouch===null){lookTouch=t.identifier;lx=t.clientX;ly=t.clientY}}}
+tm.addEventListener('touchstart',e=>{touchStart(e,tm);started&&(!paused)&&(()=>{})()},{passive:false});tm.addEventListener('touchmove',e=>{e.preventDefault();for(let t of e.changedTouches)if(t.identifier===moveTouch){let r=tm.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=t.clientX-cx,dy=t.clientY-cy,d=Math.hypot(dx,dy),s=Math.min(d,41);stick.style.transform=`translate(${dx/d*s||0}px,${dy/d*s||0}px)`;stick.dataset.x=dx/d||0;stick.dataset.y=dy/d||0}} ,{passive:false});
+tm.addEventListener('touchend',e=>{for(let t of e.changedTouches)if(t.identifier===moveTouch){moveTouch=null;stick.style.transform='';delete stick.dataset.x;delete stick.dataset.y}});
+tl.addEventListener('touchstart',e=>{e.preventDefault();for(let t of e.changedTouches)if(lookTouch===null){lookTouch=t.identifier;lx=t.clientX;ly=t.clientY}} ,{passive:false});tl.addEventListener('touchmove',e=>{e.preventDefault();for(let t of e.changedTouches)if(t.identifier===lookTouch){yaw-=(t.clientX-lx)*.006;pitch-=(t.clientY-ly)*.006;pitch=Math.max(-1.35,Math.min(1.35,pitch));lx=t.clientX;ly=t.clientY}} ,{passive:false});tl.addEventListener('touchend',e=>{for(let t of e.changedTouches)if(t.identifier===lookTouch)lookTouch=null});
+for(let b of [document.getElementById('touchMove'),document.getElementById('touchLook')])b.addEventListener('touchstart',()=>{if(!started)start()},{passive:true});
+function endGame(win){gameOver=true;document.exitPointerLock?.();let end=document.getElementById('end');end.style.display='flex';document.getElementById('endTitle').textContent=win?'ESCAPED':'TERSERAP';document.getElementById('endText').textContent=win?'You found a way out. It may not be the real one.':'ENTITY MENEMUKANMU.'}
+const clock=new THREE.Clock();let el=0;
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.05);if(started&&!paused&&!gameOver){el+=dt;camera.rotation.set(pitch,yaw,0);
+ let forward=(keys.KeyW?1:0)-(keys.KeyS?1:0)-(Number(stick.dataset.y||0));let right=(keys.KeyD?1:0)-(keys.KeyA?1:0)+(Number(stick.dataset.x||0));let len=Math.hypot(forward,right)||1;forward/=len;right/=len;let sprint=(keys.ShiftLeft||keys.ShiftRight)&&stamina>0&&forward>0;if(speed=false){};let speed=sprint?4.2:2.25;if(sprint)stamina-=30*dt;else stamina=Math.min(100,stamina+15*dt);
+ let sin=Math.sin(yaw),cos=Math.cos(yaw);let dx=(right*cos-forward*sin)*speed*dt,dz=(-right*sin-forward*cos)*speed*dt;
+ if(!isWall(camera.position.x+dx,camera.position.z))camera.position.x+=dx;if(!isWall(camera.position.x,camera.position.z+dz))camera.position.z+=dz;
+ camera.position.y=1.65+Math.sin(el*(sprint?13:8))*((Math.abs(forward)+Math.abs(right))>.1?.018:0);
+ document.getElementById('stamina').style.width=stamina+'%';document.getElementById('stamina').className=stamina<25?'danger':'';
+ let nearest=null,dist=99;for(let f of files)if(!f.taken){let d=camera.position.distanceTo(f.group.position);if(d<dist){dist=d;nearest=f}}let prompt=document.getElementById('prompt');prompt.style.display=nearest&&dist<1.15?'block':'none';if(nearest&&dist<1.15&&keys.KeyE){nearest.taken=true;scene.remove(nearest.group);collected++;document.getElementById('count').textContent=collected+' / 6';keys.KeyE=false;if(collected===6){document.getElementById('collectText').textContent='FIND THE RED EXIT';entityActive=true}}
+ if(collected===6){let tx=-28+size/2,tz=-28+size/2;document.getElementById('collectText').textContent='FIND THE RED EXIT'}
+ if(collected===6&&camera.position.length()<4.5)endGame(true);
+ // entity behavior
+ if(collected>=3||el>35)entityActive=true;if(entityActive){let to=new THREE.Vector3(camera.position.x-entity.position.x,0,camera.position.z-entity.position.z);let d=to.length();if(d>1.1){to.normalize();let ex=entity.position.x+to.x*dt*(.8+Math.min(collected*.12,.8));let ez=entity.position.z+to.z*dt*(.8+Math.min(collected*.12,.8));if(!isWall(ex,entity.position.z))entity.position.x=ex;if(!isWall(entity.position.x,ez))entity.position.z=ez;entity.lookAt(camera.position.x,1,camera.position.z)}if(d<1.25)endGame(false)}
+ // red exit visual
+ if(collected===6&&!window.exitMade){window.exitMade=true;let door=new THREE.Mesh(new THREE.BoxGeometry(1.8,3,.12),new THREE.MeshStandardMaterial({color:0x571b12,emissive:0x440000,emissiveIntensity:.8}));door.position.set(-13,1.5,-13);scene.add(door);let dl=new THREE.PointLight(0xff301c,2,7);dl.position.set(-13,1.7,-13);scene.add(dl)}}
+renderer.render(scene,camera)}animate();
+</script>
 </body>
 </html>
